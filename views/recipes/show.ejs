@@ -1,0 +1,23 @@
+<%- include('../partials/header') %>
+<main class="container py-5 form-wrap">
+  <span class="badge cuisine-badge mb-2"><%= recipe.cuisine %></span>
+  <h2 class="page-title"><%= recipe.name %></h2>
+  <p class="text-muted">&#9201; <%= recipe.prepTime %> minutes</p>
+
+  <h5 class="mt-4">Ingredients</h5>
+  <ul>
+    <!-- Split the text into one list item per line -->
+    <% recipe.ingredients.split('\n').filter(i => i.trim()).forEach(item => { %>
+      <li><%= item %></li>
+    <% }) %>
+  </ul>
+
+  <h5 class="mt-4">Instructions</h5>
+  <p class="instructions"><%= recipe.instructions %></p>
+
+  <div class="mt-4">
+    <a href="/recipes" class="btn btn-outline-secondary">Back</a>
+    <a href="/recipes/<%= recipe._id %>/edit" class="btn btn-accent">Edit</a>
+  </div>
+</main>
+<%- include('../partials/footer') %>
