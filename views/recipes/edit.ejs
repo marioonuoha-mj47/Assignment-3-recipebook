@@ -1,0 +1,11 @@
+<%- include('../partials/header') %>
+<main class="container py-5 form-wrap">
+  <h2 class="page-title mb-4">Edit Recipe</h2>
+  <!-- method-override turns this POST into a PUT request -->
+  <form action="/recipes/<%= recipe._id %>?_method=PUT" method="POST">
+    <%- include('../partials/recipeForm', { recipe: recipe }) %>
+    <button type="submit" class="btn btn-accent">Update Recipe</button>
+    <a href="/recipes" class="btn btn-outline-secondary">Cancel</a>
+  </form>
+</main>
+<%- include('../partials/footer') %>

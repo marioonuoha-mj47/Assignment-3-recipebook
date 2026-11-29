@@ -1,0 +1,72 @@
+<%- include('../partials/header') %>
+
+<main class="container py-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+    <h2 class="page-title mb-0">All Recipes</h2>
+    <div class="d-flex gap-2">
+      <!-- Live search box (filtered by the script at the bottom) -->
+      <input type="text" id="search" class="form-control" placeholder="Search recipes...">
+      <a href="/recipes/new" class="btn btn-accent text-nowrap">+ Add Recipe</a>
+    </div>
+  </div>
+
+  <% if (recipes.length === 0) { %>
+    <div class="empty text-center">
+      <p>No recipes yet. Add your first one!</p>
+    </div>
+  <% } %>
+
+  <div class="row g-4" id="recipe-grid">
+    <% recipes.forEach(recipe => { %>
+      <div class="col-md-6 col-lg-4 recipe-item">
+        <div class="card recipe-card h-100">
+          <div class="card-body">
+            <span class="badge cuisine-badge mb-2"><%= recipe.cuisine %></span>
+            <h5 class="card-title"><%= recipe.name %></h5>
+            <p class="text-muted mb-0">&#9201; <%= recipe.prepTime %> min</p>
+          </div>
+          <div class="card-footer bg-transparent border-0 pb-3">
+            <a href="/recipes/<%= recipe._id %>" class="btn btn-sm btn-outline-dark">View</a>
+            <a href="/recipes/<%= recipe._id %>/edit" class="btn btn-sm btn-outline-secondary">Edit</a>
+            <!-- Opens this recipe's delete confirmation modal -->
+            <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#del-<%= recipe._id %>">Delete</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Delete confirmation modal for this recipe -->
+      <div class="modal fade" id="del-<%= recipe._id %>" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Delete recipe?</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              Are you sure you want to delete <strong><%= recipe.name %></strong>? This can't be undone.
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+              <!-- method-override turns this POST into a DELETE request -->
+              <form action="/recipes/<%= recipe._id %>?_method=DELETE" method="POST">
+                <button type="submit" class="btn btn-danger">Yes, delete</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</main>
+
+<script>
+  // Hide recipe cards that don't match what's typed in the search box
+  document.getElementById('search').addEventListener('input', function () {
+    const term = this.value.toLowerCase();
+    document.querySelectorAll('.recipe-item').forEach(item => {
+      item.style.display = item.textContent.toLowerCase().includes(term) ? '' : 'none';
+    });
+  });
+</script>
+
+<%- include('../partials/footer') %>

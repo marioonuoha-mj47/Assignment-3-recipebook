@@ -1,0 +1,10 @@
+<%- include('../partials/header') %>
+<main class="container py-5 form-wrap">
+  <h2 class="page-title mb-4">Add a Recipe</h2>
+  <form action="/recipes" method="POST">
+    <%- include('../partials/recipeForm', { recipe: {} }) %>
+    <button type="submit" class="btn btn-accent">Save Recipe</button>
+    <a href="/recipes" class="btn btn-outline-secondary">Cancel</a>
+  </form>
+</main>
+<%- include('../partials/footer') %>

@@ -1,0 +1,23 @@
+<!-- Form fields shared by the Add and Edit pages. "recipe" holds existing values (empty on Add). -->
+<div class="mb-3">
+  <label class="form-label">Recipe name</label>
+  <input type="text" name="name" class="form-control" value="<%= recipe.name || '' %>" required>
+</div>
+<div class="row">
+  <div class="col-md-6 mb-3">
+    <label class="form-label">Cuisine</label>
+    <input type="text" name="cuisine" class="form-control" placeholder="Italian, Nigerian, Mexican..." value="<%= recipe.cuisine || '' %>" required>
+  </div>
+  <div class="col-md-6 mb-3">
+    <label class="form-label">Prep time (minutes)</label>
+    <input type="number" name="prepTime" min="1" class="form-control" value="<%= recipe.prepTime || '' %>" required>
+  </div>
+</div>
+<div class="mb-3">
+  <label class="form-label">Ingredients (one per line)</label>
+  <textarea name="ingredients" rows="5" class="form-control" required><%= recipe.ingredients || '' %></textarea>
+</div>
+<div class="mb-3">
+  <label class="form-label">Instructions</label>
+  <textarea name="instructions" rows="6" class="form-control" required><%= recipe.instructions || '' %></textarea>
+</div>
